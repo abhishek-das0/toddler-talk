@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toddler Tap & Talk — First Words & Bubble Pop</title>
+  <title>Toddler Tap & Talk — First Words, Colors & Bubble Pop</title>
   <style>
     :root {
       --bg: #fffaf3;
@@ -213,6 +213,17 @@
       margin-bottom: 12px;
     }
 
+    .color-swatch {
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow:
+        inset 0 6px 14px rgba(255, 255, 255, 0.45),
+        inset 0 -8px 14px rgba(15, 23, 42, 0.16),
+        0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
     .card-label {
       font-size: 1.35rem;
       font-weight: 900;
@@ -276,15 +287,14 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      color: rgba(255, 255, 255, 0.92);
-      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.88);
       box-shadow:
         inset -8px -10px 18px rgba(2, 132, 199, 0.28),
         inset 8px 10px 16px rgba(255, 255, 255, 0.78),
         0 10px 20px rgba(15, 23, 42, 0.14);
       will-change: transform;
-      transition: transform 0.08s ease;
     }
     .floating-bubble::after {
       content: "";
@@ -294,12 +304,9 @@
       width: 24%;
       height: 14%;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       transform: rotate(-28deg);
       pointer-events: none;
-    }
-    .floating-bubble:active {
-      transform: scale(1.12);
     }
 
     .pop-burst {
@@ -383,7 +390,7 @@
 
     @media (max-width: 520px) {
       .word-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      .card-bubble { width: 96px; height: 96px; font-size: 58px; }
+      .card-bubble, .color-swatch { width: 96px; height: 96px; font-size: 58px; }
       .bubble-arena { height: 58vh; min-height: 360px; }
     }
   </style>
@@ -394,13 +401,13 @@
     <div class="brand">
       <span class="brand-icon">🧸</span>
       <div>
-        <h1>Toddler Tap &amp; Talk</h1>
-        <p id="headerSubtitle">Tap any picture to hear the word!</p>
+        <h1>Toddler Tap & Talk</h1>
+        <p id="headerSubtitle">Tap any picture or color to hear it out loud!</p>
       </div>
     </div>
 
     <div class="section-switch" role="group" aria-label="Choose Section">
-      <button class="sec-btn active" id="secWordsBtn" onclick="switchSection('words')">🧸 First Words</button>
+      <button class="sec-btn active" id="secWordsBtn" onclick="switchSection('words')">🧸 First Words & Colors</button>
       <button class="sec-btn bubble-active" id="secBubblesBtn" onclick="switchSection('bubbles')">🫧 Bubble Pop</button>
     </div>
 
@@ -408,12 +415,12 @@
       <select id="voiceSelect" class="voice-select" title="Choose voice" onchange="onVoiceChange()"></select>
       <button class="btn btn-secondary" id="labelsToggleBtn" onclick="toggleLabels()">👁️ Labels: On</button>
       <button class="btn btn-secondary" id="zoomModeBtn" onclick="toggleZoomMode()">🔍 Zoom: Off</button>
-      <button class="btn btn-primary" id="gameToggleBtn" onclick="toggleFindGame()">🎯 Find &amp; Tap</button>
+      <button class="btn btn-primary" id="gameToggleBtn" onclick="toggleFindGame()">🎯 Find & Tap</button>
     </div>
   </header>
 
   <main>
-    <!-- SECTION 1: FIRST WORDS -->
+    <!-- SECTION 1: FIRST WORDS & COLORS -->
     <section id="wordsSection">
       <div id="gameBanner" class="game-banner hidden">
         <div class="game-prompt" id="gamePromptText">Where is the Apple?</div>
@@ -432,7 +439,7 @@
       <div class="bubble-top-bar">
         <div class="count-readout">
           <span class="count-badge" id="bubbleCountBadge">Popped: 0 / 10</span>
-          <span class="last-num-readout" id="bubblePromptText">Tap floating bubbles to count 1 to 10!</span>
+          <span class="last-num-readout" id="bubblePromptText">Tap bouncing bubbles to count 1 to 10!</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-secondary" id="bubbleNumToggleBtn" onclick="toggleBubbleNumbers()">🔢 Numbers: Off</button>
@@ -450,13 +457,14 @@
       <button class="zoom-close" onclick="closeZoom()">✕</button>
       <div class="zoom-emoji-box" id="zoomEmojiBox"></div>
       <h2 class="zoom-word" id="zoomWord">Apple</h2>
-      <div class="zoom-sound" id="zoomSound">Yummy crunchy apple!</div>
+      <div class="zoom-sound" id="zoomSound">Apple!</div>
       <button class="btn btn-primary zoom-speak-btn" onclick="speakZoomItem()">🔊 Say Word</button>
     </div>
   </div>
 
   <script>
     const TODDLER_WORDS = [
+      // Animals & Farm
       { id: "dog", word: "Dog", phrase: "Dog! Woof woof!", category: "Animals", emoji: "🐶", bg: "#fef3c7" },
       { id: "cat", word: "Cat", phrase: "Cat! Meow!", category: "Animals", emoji: "🐱", bg: "#ffedd5" },
       { id: "chicken", word: "Chicken", phrase: "Chicken! Cluck cluck!", category: "Animals", emoji: "🐔", bg: "#fee2e2" },
@@ -470,10 +478,11 @@
       { id: "frog", word: "Frog", phrase: "Frog! Ribbit!", category: "Animals", emoji: "🐸", bg: "#dcfce7" },
       { id: "lion", word: "Lion", phrase: "Lion! Roar!", category: "Animals", emoji: "🦁", bg: "#ffedd5" },
 
+      // Food & Yummy Things
       { id: "apple", word: "Apple", phrase: "Apple!", category: "Food", emoji: "🍎", bg: "#fee2e2" },
       { id: "banana", word: "Banana", phrase: "Banana!", category: "Food", emoji: "🍌", bg: "#fef9c3" },
       { id: "strawberry", word: "Strawberry", phrase: "Strawberry!", category: "Food", emoji: "🍓", bg: "#fce7f3" },
-      { id: "orange", word: "Orange", phrase: "Orange!", category: "Food", emoji: "🍊", bg: "#ffedd5" },
+      { id: "orange-fruit", word: "Orange", phrase: "Orange!", category: "Food", emoji: "🍊", bg: "#ffedd5" },
       { id: "grapes", word: "Grapes", phrase: "Grapes!", category: "Food", emoji: "🍇", bg: "#f3e8ff" },
       { id: "carrot", word: "Carrot", phrase: "Carrot!", category: "Food", emoji: "🥕", bg: "#ffedd5" },
       { id: "milk", word: "Milk", phrase: "Milk!", category: "Food", emoji: "🥛", bg: "#e0f2fe" },
@@ -481,6 +490,7 @@
       { id: "bread", word: "Bread", phrase: "Bread!", category: "Food", emoji: "🍞", bg: "#fef3c7" },
       { id: "water", word: "Water", phrase: "Water!", category: "Food", emoji: "💧", bg: "#dbeafe" },
 
+      // Vehicles & Go-Things
       { id: "car", word: "Car", phrase: "Car! Beep beep!", category: "Vehicles", emoji: "🚗", bg: "#fee2e2" },
       { id: "bus", word: "Bus", phrase: "Bus!", category: "Vehicles", emoji: "🚌", bg: "#fef9c3" },
       { id: "train", word: "Train", phrase: "Train! Choo choo!", category: "Vehicles", emoji: "🚂", bg: "#dbeafe" },
@@ -488,6 +498,7 @@
       { id: "boat", word: "Boat", phrase: "Boat!", category: "Vehicles", emoji: "⛵", bg: "#cffafe" },
       { id: "truck", word: "Truck", phrase: "Truck!", category: "Vehicles", emoji: "🚚", bg: "#dcfce7" },
 
+      // Everyday Things & Nature
       { id: "ball", word: "Ball", phrase: "Ball!", category: "Everyday", emoji: "⚽", bg: "#dcfce7" },
       { id: "book", word: "Book", phrase: "Book!", category: "Everyday", emoji: "📘", bg: "#dbeafe" },
       { id: "shoe", word: "Shoe", phrase: "Shoe!", category: "Everyday", emoji: "👟", bg: "#fee2e2" },
@@ -497,7 +508,21 @@
       { id: "star", word: "Star", phrase: "Star!", category: "Everyday", emoji: "⭐", bg: "#fef3c7" },
       { id: "tree", word: "Tree", phrase: "Tree!", category: "Everyday", emoji: "🌳", bg: "#dcfce7" },
       { id: "flower", word: "Flower", phrase: "Flower!", category: "Everyday", emoji: "🌸", bg: "#fce7f3" },
-      { id: "baby", word: "Baby", phrase: "Baby!", category: "Everyday", emoji: "👶", bg: "#ffedd5" }
+      { id: "baby", word: "Baby", phrase: "Baby!", category: "Everyday", emoji: "👶", bg: "#ffedd5" },
+
+      // Colors Tab
+      { id: "color-red", word: "Red", phrase: "Red!", category: "Colors", swatch: "#ef4444", bg: "#fee2e2" },
+      { id: "color-blue", word: "Blue", phrase: "Blue!", category: "Colors", swatch: "#2563eb", bg: "#dbeafe" },
+      { id: "color-yellow", word: "Yellow", phrase: "Yellow!", category: "Colors", swatch: "#facc15", bg: "#fef9c3" },
+      { id: "color-green", word: "Green", phrase: "Green!", category: "Colors", swatch: "#16a34a", bg: "#dcfce7" },
+      { id: "color-orange", word: "Orange", phrase: "Orange!", category: "Colors", swatch: "#f97316", bg: "#ffedd5" },
+      { id: "color-purple", word: "Purple", phrase: "Purple!", category: "Colors", swatch: "#8b5cf6", bg: "#f3e8ff" },
+      { id: "color-pink", word: "Pink", phrase: "Pink!", category: "Colors", swatch: "#ec4899", bg: "#fce7f3" },
+      { id: "color-brown", word: "Brown", phrase: "Brown!", category: "Colors", swatch: "#92400e", bg: "#fef3c7" },
+      { id: "color-black", word: "Black", phrase: "Black!", category: "Colors", swatch: "#1e293b", bg: "#e2e8f0" },
+      { id: "color-white", word: "White", phrase: "White!", category: "Colors", swatch: "#ffffff", bg: "#f8fafc" },
+      { id: "color-gray", word: "Gray", phrase: "Gray!", category: "Colors", swatch: "#94a3b8", bg: "#f1f5f9" },
+      { id: "color-teal", word: "Teal", phrase: "Teal!", category: "Colors", swatch: "#0d9488", bg: "#ccfbf1" }
     ];
 
     const CATEGORIES = [
@@ -505,16 +530,17 @@
       { id: "Animals", label: "🐶 Animals" },
       { id: "Food", label: "🍎 Food" },
       { id: "Vehicles", label: "🚗 Vehicles" },
-      { id: "Everyday", label: "🧸 Everyday" }
+      { id: "Everyday", label: "🧸 Everyday" },
+      { id: "Colors", label: "🎨 Colors" }
     ];
 
     const BUBBLE_COLORS = [
-      "rgba(56, 189, 248, 0.72)",
-      "rgba(244, 114, 182, 0.72)",
-      "rgba(74, 222, 128, 0.72)",
-      "rgba(251, 146, 60, 0.75)",
-      "rgba(167, 139, 250, 0.72)",
-      "rgba(45, 212, 191, 0.72)"
+      "rgba(56, 189, 248, 0.74)",
+      "rgba(244, 114, 182, 0.74)",
+      "rgba(74, 222, 128, 0.74)",
+      "rgba(251, 146, 60, 0.76)",
+      "rgba(167, 139, 250, 0.74)",
+      "rgba(45, 212, 191, 0.74)"
     ];
 
     let activeSection = "words";
@@ -579,7 +605,7 @@
       const utter = new SpeechSynthesisUtterance(text);
       const voice = availableVoices.find(v => v.name === selectedVoiceName);
       if (voice) utter.voice = voice;
-      utter.rate = 0.92;
+      utter.rate = 0.88;
       utter.pitch = 1.1;
       window.speechSynthesis.speak(utter);
     }
@@ -627,12 +653,12 @@
         }
         startBubbleLoop();
       } else {
-        document.getElementById("headerSubtitle").textContent = "Tap any picture to hear the word!";
+        document.getElementById("headerSubtitle").textContent = "Tap any picture or color to hear it out loud!";
         stopBubbleLoop();
       }
     }
 
-    /* First Words Logic */
+    /* First Words & Colors Logic */
     function renderCategories() {
       const bar = document.getElementById("categoryBar");
       bar.innerHTML = "";
@@ -656,6 +682,14 @@
         : TODDLER_WORDS.filter(w => w.category === activeCategory);
     }
 
+    function buildVisualMarkup(item) {
+      if (item.swatch) {
+        const borderStyle = item.word === "White" ? "border: 3px solid #cbd5e1;" : "border: 3px solid rgba(255,255,255,0.8);";
+        return `<div class="color-swatch" style="background:${item.swatch}; ${borderStyle}"></div>`;
+      }
+      return `<div class="card-bubble" style="background:${item.bg};">${item.emoji}</div>`;
+    }
+
     function renderGrid() {
       const grid = document.getElementById("wordGrid");
       grid.innerHTML = "";
@@ -667,7 +701,7 @@
         card.id = `card-${item.id}`;
         card.onclick = () => handleCardTap(item, card);
         card.innerHTML = `
-          <div class="card-bubble" style="background:${item.bg};">${item.emoji}</div>
+          ${buildVisualMarkup(item)}
           ${showLabels ? `<div class="card-label">${item.word}</div>` : ""}
         `;
         grid.appendChild(card);
@@ -703,8 +737,13 @@
 
     function openZoom(item) {
       zoomedItem = item;
-      document.getElementById("zoomEmojiBox").textContent = item.emoji;
-      document.getElementById("zoomEmojiBox").style.background = item.bg;
+      const box = document.getElementById("zoomEmojiBox");
+      box.style.background = item.bg;
+      if (item.swatch) {
+        box.innerHTML = `<div style="width:125px;height:125px;border-radius:999px;background:${item.swatch};border:3px solid ${item.word === "White" ? "#cbd5e1" : "#ffffff"};box-shadow:0 8px 18px rgba(0,0,0,0.15);"></div>`;
+      } else {
+        box.innerHTML = item.emoji;
+      }
       document.getElementById("zoomWord").textContent = item.word;
       document.getElementById("zoomSound").textContent = item.phrase;
       document.getElementById("zoomModal").classList.remove("hidden");
@@ -756,15 +795,15 @@
         next = pool[(pool.indexOf(next) + 1) % pool.length];
       }
       gameTarget = next;
-      document.getElementById("gamePromptText").textContent = `Where is the ${gameTarget.word}?`;
-      speakText(`Where is the ${gameTarget.word}?`);
+      document.getElementById("gamePromptText").textContent = `Where is ${gameTarget.word}?`;
+      speakText(`Where is ${gameTarget.word}?`);
     }
 
     function repeatGamePrompt() {
-      if (gameTarget) speakText(`Where is the ${gameTarget.word}?`);
+      if (gameTarget) speakText(`Where is ${gameTarget.word}?`);
     }
 
-    /* Floating Bubble Pop Logic (10 Bubbles, 1..10 Count, Auto-Respawn) */
+    /* Floating Bubble Pop Logic with Wall & Bubble-to-Bubble Bounce Physics */
     const BUBBLE_ROUND_SIZE = 10;
     let bubbles = [];
     let poppedInRound = 0;
@@ -789,7 +828,7 @@
       poppedInRound = 0;
       respawning = false;
       document.getElementById("bubbleCountBadge").textContent = `Popped: 0 / ${BUBBLE_ROUND_SIZE}`;
-      document.getElementById("bubblePromptText").textContent = "Tap bubbles to count 1, 2, 3...";
+      document.getElementById("bubblePromptText").textContent = "Tap bouncing bubbles to count 1, 2, 3...";
 
       const width = arena.clientWidth || 700;
       const height = arena.clientHeight || 440;
@@ -798,21 +837,22 @@
 
       for (let i = 0; i < BUBBLE_ROUND_SIZE; i++) {
         const size = isNarrow
-          ? Math.round(74 + Math.random() * 18)
-          : Math.round(88 + Math.random() * 24);
+          ? Math.round(74 + Math.random() * 16)
+          : Math.round(88 + Math.random() * 22);
+        const radius = size / 2;
         const maxX = Math.max(10, width - size - 12);
         const maxY = Math.max(10, height - size - 12);
 
         let x = 12;
         let y = 12;
         let attempts = 0;
-        while (attempts < 40) {
+        while (attempts < 50) {
           const candX = 10 + Math.random() * Math.max(1, maxX - 10);
           const candY = 10 + Math.random() * Math.max(1, maxY - 10);
           const overlaps = placed.some(p => {
-            const dx = (p.x + p.size / 2) - (candX + size / 2);
-            const dy = (p.y + p.size / 2) - (candY + size / 2);
-            return Math.hypot(dx, dy) < (p.size / 2 + size / 2 + 12);
+            const dx = (p.x + p.radius) - (candX + radius);
+            const dy = (p.y + p.radius) - (candY + radius);
+            return Math.hypot(dx, dy) < (p.radius + radius + 10);
           });
           x = candX;
           y = candY;
@@ -821,7 +861,7 @@
         }
 
         const angle = Math.random() * Math.PI * 2;
-        const speed = 22 + Math.random() * 26; // gentle open-air drift px/sec
+        const speed = 28 + Math.random() * 28;
         const vx = Math.cos(angle) * speed;
         const vy = Math.sin(angle) * speed;
 
@@ -841,6 +881,7 @@
           vx,
           vy,
           size,
+          radius,
           popped: false,
           el
         };
@@ -866,8 +907,8 @@
       const burst = document.createElement("div");
       burst.className = "pop-burst";
       burst.textContent = `${poppedInRound} 💥`;
-      burst.style.left = `${bubbleObj.x + bubbleObj.size / 2}px`;
-      burst.style.top = `${bubbleObj.y + bubbleObj.size / 2}px`;
+      burst.style.left = `${bubbleObj.x + bubbleObj.radius}px`;
+      burst.style.top = `${bubbleObj.y + bubbleObj.radius}px`;
       arena.appendChild(burst);
       setTimeout(() => burst.remove(), 560);
 
@@ -888,6 +929,53 @@
             spawnTenBubbles();
           }
         }, 1250);
+      }
+    }
+
+    function resolveBubbleCollisions(w, h) {
+      for (let i = 0; i < bubbles.length; i++) {
+        for (let j = i + 1; j < bubbles.length; j++) {
+          const a = bubbles[i];
+          const b = bubbles[j];
+          const ax = a.x + a.radius;
+          const ay = a.y + a.radius;
+          const bx = b.x + b.radius;
+          const by = b.y + b.radius;
+
+          let dx = bx - ax;
+          let dy = by - ay;
+          let dist = Math.hypot(dx, dy);
+          const minDist = a.radius + b.radius;
+
+          if (dist < minDist) {
+            if (dist === 0) {
+              dx = 1;
+              dy = 0;
+              dist = 1;
+            }
+            const nx = dx / dist;
+            const ny = dy / dist;
+
+            // Separate overlapping bubbles evenly
+            const overlap = (minDist - dist) * 0.5;
+            a.x = Math.max(0, Math.min(w - a.size, a.x - nx * overlap));
+            a.y = Math.max(0, Math.min(h - a.size, a.y - ny * overlap));
+            b.x = Math.max(0, Math.min(w - b.size, b.x + nx * overlap));
+            b.y = Math.max(0, Math.min(h - b.size, b.y + ny * overlap));
+
+            // Elastic normal velocity impulse (equal mass approximation)
+            const rvx = b.vx - a.vx;
+            const rvy = b.vy - a.vy;
+            const velAlongNormal = rvx * nx + rvy * ny;
+            if (velAlongNormal < 0) {
+              const impulse = -velAlongNormal;
+              a.vx -= impulse * nx;
+              a.vy -= impulse * ny;
+              b.vx += impulse * nx;
+              b.vy += impulse * ny;
+            }
+          }
+        }
       }
     }
 
@@ -921,7 +1009,11 @@
             b.y = maxY;
             b.vy = -Math.abs(b.vy);
           }
+        });
 
+        resolveBubbleCollisions(w, h);
+
+        bubbles.forEach(b => {
           b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
         });
       }
