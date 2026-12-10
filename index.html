@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toddler Tap & Talk — First Words</title>
+  <title>Toddler Tap & Talk — First Words & Bubble Pop</title>
   <style>
     :root {
       --bg: #fffaf3;
@@ -12,6 +12,8 @@
       --muted: #64748b;
       --primary: #f97316;
       --primary-dark: #ea580c;
+      --bubble-btn: #0284c7;
+      --bubble-btn-dark: #0369a1;
       --success: #16a34a;
       --shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.1);
     }
@@ -47,6 +49,34 @@
     .brand-icon { font-size: 34px; }
     .brand h1 { margin: 0; font-size: 1.35rem; color: #9a3412; }
     .brand p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .section-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 999px;
+      border: 2px solid #e2e8f0;
+      gap: 4px;
+    }
+    .sec-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sec-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .sec-btn.bubble-active.active {
+      background: var(--bubble-btn);
+      color: #ffffff;
+    }
 
     .controls {
       display: flex;
@@ -85,6 +115,8 @@
     .btn-secondary { background: #f1f5f9; color: #334155; }
     .btn-secondary:hover { background: #e2e8f0; }
     .btn-success { background: var(--success); color: #ffffff; }
+    .btn-sky { background: var(--bubble-btn); color: #ffffff; }
+    .btn-sky:hover { background: var(--bubble-btn-dark); }
 
     main {
       max-width: 1040px;
@@ -116,7 +148,6 @@
       color: #ffffff;
     }
 
-    /* Find & Tap Banner */
     .game-banner {
       background: #fef3c7;
       border: 3px solid #f59e0b;
@@ -135,7 +166,6 @@
       color: #78350f;
     }
 
-    /* Big Toddler Cards */
     .word-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -189,16 +219,105 @@
       color: #0f172a;
       letter-spacing: 0.01em;
     }
-    .card-sub {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
+
+    /* Bubble Pop Section */
+    .bubble-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      padding: 14px 20px;
+      border-radius: 20px;
+      border: 2px solid #bae6fd;
+      box-shadow: var(--shadow);
+    }
+    .count-readout {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .count-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+    .last-num-readout {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .bubble-arena {
+      position: relative;
+      width: 100%;
+      height: 62vh;
+      min-height: 420px;
+      max-height: 640px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 20% 20%, #f0f9ff 0%, #e0f2fe 55%, #bae6fd 100%);
+      border: 3px solid #7dd3fc;
+      overflow: hidden;
+      box-shadow: inset 0 6px 24px rgba(2, 132, 199, 0.12), var(--shadow);
+      touch-action: manipulation;
+    }
+
+    .floating-bubble {
+      position: absolute;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset -8px -10px 18px rgba(2, 132, 199, 0.28),
+        inset 8px 10px 16px rgba(255, 255, 255, 0.78),
+        0 10px 20px rgba(15, 23, 42, 0.14);
+      will-change: transform;
+      transition: transform 0.08s ease;
+    }
+    .floating-bubble::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 24%;
+      height: 14%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+    .floating-bubble:active {
+      transform: scale(1.12);
+    }
+
+    .pop-burst {
+      position: absolute;
+      pointer-events: none;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0369a1;
+      transform: translate(-50%, -50%) scale(0.8);
+      animation: burstAnim 0.55s ease-out forwards;
+    }
+    @keyframes burstAnim {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -95%) scale(1.45); }
     }
 
     .hidden { display: none !important; }
 
-    /* Big Zoom Modal for Toddlers */
     .zoom-backdrop {
       position: fixed;
       inset: 0;
@@ -265,6 +384,7 @@
     @media (max-width: 520px) {
       .word-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
       .card-bubble { width: 96px; height: 96px; font-size: 58px; }
+      .bubble-arena { height: 58vh; min-height: 360px; }
     }
   </style>
 </head>
@@ -274,31 +394,54 @@
     <div class="brand">
       <span class="brand-icon">🧸</span>
       <div>
-        <h1>Toddler Tap & Talk</h1>
-        <p>Tap any picture to hear the word!</p>
+        <h1>Toddler Tap &amp; Talk</h1>
+        <p id="headerSubtitle">Tap any picture to hear the word!</p>
       </div>
     </div>
 
-    <div class="controls">
+    <div class="section-switch" role="group" aria-label="Choose Section">
+      <button class="sec-btn active" id="secWordsBtn" onclick="switchSection('words')">🧸 First Words</button>
+      <button class="sec-btn bubble-active" id="secBubblesBtn" onclick="switchSection('bubbles')">🫧 Bubble Pop</button>
+    </div>
+
+    <div class="controls" id="wordsControls">
       <select id="voiceSelect" class="voice-select" title="Choose voice" onchange="onVoiceChange()"></select>
       <button class="btn btn-secondary" id="labelsToggleBtn" onclick="toggleLabels()">👁️ Labels: On</button>
       <button class="btn btn-secondary" id="zoomModeBtn" onclick="toggleZoomMode()">🔍 Zoom: Off</button>
-      <button class="btn btn-primary" id="gameToggleBtn" onclick="toggleFindGame()">🎯 Find & Tap</button>
+      <button class="btn btn-primary" id="gameToggleBtn" onclick="toggleFindGame()">🎯 Find &amp; Tap</button>
     </div>
   </header>
 
   <main>
-    <div id="gameBanner" class="game-banner hidden">
-      <div class="game-prompt" id="gamePromptText">Where is the Apple?</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="repeatGamePrompt()">🔊 Hear Again</button>
-        <button class="btn btn-secondary" onclick="nextGameRound()">⏭️ Skip</button>
+    <!-- SECTION 1: FIRST WORDS -->
+    <section id="wordsSection">
+      <div id="gameBanner" class="game-banner hidden">
+        <div class="game-prompt" id="gamePromptText">Where is the Apple?</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="repeatGamePrompt()">🔊 Hear Again</button>
+          <button class="btn btn-secondary" onclick="nextGameRound()">⏭️ Skip</button>
+        </div>
       </div>
-    </div>
 
-    <div class="cat-bar" id="categoryBar"></div>
+      <div class="cat-bar" id="categoryBar"></div>
+      <div class="word-grid" id="wordGrid"></div>
+    </section>
 
-    <div class="word-grid" id="wordGrid"></div>
+    <!-- SECTION 2: BUBBLE POP -->
+    <section id="bubblesSection" class="hidden">
+      <div class="bubble-top-bar">
+        <div class="count-readout">
+          <span class="count-badge" id="bubbleCountBadge">Popped: 0 / 10</span>
+          <span class="last-num-readout" id="bubblePromptText">Tap floating bubbles to count 1 to 10!</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="bubbleNumToggleBtn" onclick="toggleBubbleNumbers()">🔢 Numbers: Off</button>
+          <button class="btn btn-sky" onclick="spawnTenBubbles()">🫧 New 10 Bubbles</button>
+        </div>
+      </div>
+
+      <div class="bubble-arena" id="bubbleArena"></div>
+    </section>
   </main>
 
   <!-- Optional Zoom Card Modal -->
@@ -314,7 +457,6 @@
 
   <script>
     const TODDLER_WORDS = [
-      // Animals & Farm
       { id: "dog", word: "Dog", phrase: "Dog! Woof woof!", category: "Animals", emoji: "🐶", bg: "#fef3c7" },
       { id: "cat", word: "Cat", phrase: "Cat! Meow!", category: "Animals", emoji: "🐱", bg: "#ffedd5" },
       { id: "chicken", word: "Chicken", phrase: "Chicken! Cluck cluck!", category: "Animals", emoji: "🐔", bg: "#fee2e2" },
@@ -328,7 +470,6 @@
       { id: "frog", word: "Frog", phrase: "Frog! Ribbit!", category: "Animals", emoji: "🐸", bg: "#dcfce7" },
       { id: "lion", word: "Lion", phrase: "Lion! Roar!", category: "Animals", emoji: "🦁", bg: "#ffedd5" },
 
-      // Food & Yummy Things
       { id: "apple", word: "Apple", phrase: "Apple!", category: "Food", emoji: "🍎", bg: "#fee2e2" },
       { id: "banana", word: "Banana", phrase: "Banana!", category: "Food", emoji: "🍌", bg: "#fef9c3" },
       { id: "strawberry", word: "Strawberry", phrase: "Strawberry!", category: "Food", emoji: "🍓", bg: "#fce7f3" },
@@ -340,7 +481,6 @@
       { id: "bread", word: "Bread", phrase: "Bread!", category: "Food", emoji: "🍞", bg: "#fef3c7" },
       { id: "water", word: "Water", phrase: "Water!", category: "Food", emoji: "💧", bg: "#dbeafe" },
 
-      // Vehicles & Go-Things
       { id: "car", word: "Car", phrase: "Car! Beep beep!", category: "Vehicles", emoji: "🚗", bg: "#fee2e2" },
       { id: "bus", word: "Bus", phrase: "Bus!", category: "Vehicles", emoji: "🚌", bg: "#fef9c3" },
       { id: "train", word: "Train", phrase: "Train! Choo choo!", category: "Vehicles", emoji: "🚂", bg: "#dbeafe" },
@@ -348,7 +488,6 @@
       { id: "boat", word: "Boat", phrase: "Boat!", category: "Vehicles", emoji: "⛵", bg: "#cffafe" },
       { id: "truck", word: "Truck", phrase: "Truck!", category: "Vehicles", emoji: "🚚", bg: "#dcfce7" },
 
-      // Everyday Things & Nature
       { id: "ball", word: "Ball", phrase: "Ball!", category: "Everyday", emoji: "⚽", bg: "#dcfce7" },
       { id: "book", word: "Book", phrase: "Book!", category: "Everyday", emoji: "📘", bg: "#dbeafe" },
       { id: "shoe", word: "Shoe", phrase: "Shoe!", category: "Everyday", emoji: "👟", bg: "#fee2e2" },
@@ -369,6 +508,16 @@
       { id: "Everyday", label: "🧸 Everyday" }
     ];
 
+    const BUBBLE_COLORS = [
+      "rgba(56, 189, 248, 0.72)",
+      "rgba(244, 114, 182, 0.72)",
+      "rgba(74, 222, 128, 0.72)",
+      "rgba(251, 146, 60, 0.75)",
+      "rgba(167, 139, 250, 0.72)",
+      "rgba(45, 212, 191, 0.72)"
+    ];
+
+    let activeSection = "words";
     let activeCategory = "All";
     let showLabels = true;
     let zoomMode = false;
@@ -378,6 +527,7 @@
     let availableVoices = [];
     let selectedVoiceName = localStorage.getItem("toddler_talk_voice") || "";
 
+    /* Speech Synthesis */
     function populateVoices() {
       if (!("speechSynthesis" in window)) return;
       const raw = window.speechSynthesis.getVoices() || [];
@@ -423,13 +573,13 @@
       localStorage.setItem("toddler_talk_voice", selectedVoiceName);
     }
 
-    function speakText(text) {
+    function speakText(text, interrupt = true) {
       if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
+      if (interrupt) window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       const voice = availableVoices.find(v => v.name === selectedVoiceName);
       if (voice) utter.voice = voice;
-      utter.rate = 0.88;
+      utter.rate = 0.92;
       utter.pitch = 1.1;
       window.speechSynthesis.speak(utter);
     }
@@ -439,6 +589,50 @@
       window.speechSynthesis.onvoiceschanged = populateVoices;
     }
 
+    /* Gentle Pop Sound via Web Audio API */
+    let audioCtx = null;
+    function playPopSound(countStep) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const baseFreq = 320 + Math.min(countStep, 10) * 35;
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.1, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    /* Section Switching */
+    function switchSection(sec) {
+      activeSection = sec;
+      document.getElementById("secWordsBtn").classList.toggle("active", sec === "words");
+      document.getElementById("secBubblesBtn").classList.toggle("active", sec === "bubbles");
+
+      document.getElementById("wordsSection").classList.toggle("hidden", sec !== "words");
+      document.getElementById("wordsControls").classList.toggle("hidden", sec !== "words");
+      document.getElementById("bubblesSection").classList.toggle("hidden", sec !== "bubbles");
+
+      if (sec === "bubbles") {
+        document.getElementById("headerSubtitle").textContent = "Pop all 10 floating bubbles and count 1 to 10!";
+        if (bubbles.length === 0) {
+          spawnTenBubbles();
+        }
+        startBubbleLoop();
+      } else {
+        document.getElementById("headerSubtitle").textContent = "Tap any picture to hear the word!";
+        stopBubbleLoop();
+      }
+    }
+
+    /* First Words Logic */
     function renderCategories() {
       const bar = document.getElementById("categoryBar");
       bar.innerHTML = "";
@@ -568,6 +762,185 @@
 
     function repeatGamePrompt() {
       if (gameTarget) speakText(`Where is the ${gameTarget.word}?`);
+    }
+
+    /* Floating Bubble Pop Logic (10 Bubbles, 1..10 Count, Auto-Respawn) */
+    const BUBBLE_ROUND_SIZE = 10;
+    let bubbles = [];
+    let poppedInRound = 0;
+    let showBubbleNumbers = false;
+    let bubbleAnimId = null;
+    let lastFrameTime = null;
+    let respawning = false;
+
+    function toggleBubbleNumbers() {
+      showBubbleNumbers = !showBubbleNumbers;
+      document.getElementById("bubbleNumToggleBtn").textContent = showBubbleNumbers ? "🔢 Numbers: On" : "🔢 Numbers: Off";
+      bubbles.forEach(b => {
+        b.el.textContent = showBubbleNumbers ? String(b.orderNum) : "";
+      });
+    }
+
+    function spawnTenBubbles() {
+      const arena = document.getElementById("bubbleArena");
+      if (!arena) return;
+      arena.querySelectorAll(".floating-bubble").forEach(el => el.remove());
+      bubbles = [];
+      poppedInRound = 0;
+      respawning = false;
+      document.getElementById("bubbleCountBadge").textContent = `Popped: 0 / ${BUBBLE_ROUND_SIZE}`;
+      document.getElementById("bubblePromptText").textContent = "Tap bubbles to count 1, 2, 3...";
+
+      const width = arena.clientWidth || 700;
+      const height = arena.clientHeight || 440;
+      const isNarrow = width < 520;
+      const placed = [];
+
+      for (let i = 0; i < BUBBLE_ROUND_SIZE; i++) {
+        const size = isNarrow
+          ? Math.round(74 + Math.random() * 18)
+          : Math.round(88 + Math.random() * 24);
+        const maxX = Math.max(10, width - size - 12);
+        const maxY = Math.max(10, height - size - 12);
+
+        let x = 12;
+        let y = 12;
+        let attempts = 0;
+        while (attempts < 40) {
+          const candX = 10 + Math.random() * Math.max(1, maxX - 10);
+          const candY = 10 + Math.random() * Math.max(1, maxY - 10);
+          const overlaps = placed.some(p => {
+            const dx = (p.x + p.size / 2) - (candX + size / 2);
+            const dy = (p.y + p.size / 2) - (candY + size / 2);
+            return Math.hypot(dx, dy) < (p.size / 2 + size / 2 + 12);
+          });
+          x = candX;
+          y = candY;
+          if (!overlaps) break;
+          attempts++;
+        }
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 22 + Math.random() * 26; // gentle open-air drift px/sec
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+
+        const el = document.createElement("div");
+        el.className = "floating-bubble";
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.background = BUBBLE_COLORS[i % BUBBLE_COLORS.length];
+        el.style.fontSize = `${Math.round(size * 0.42)}px`;
+        el.textContent = showBubbleNumbers ? String(i + 1) : "";
+
+        const bubbleObj = {
+          id: `b-${Date.now()}-${i}`,
+          orderNum: i + 1,
+          x,
+          y,
+          vx,
+          vy,
+          size,
+          popped: false,
+          el
+        };
+
+        el.onpointerdown = (ev) => {
+          ev.preventDefault();
+          popBubble(bubbleObj);
+        };
+
+        arena.appendChild(el);
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        placed.push(bubbleObj);
+        bubbles.push(bubbleObj);
+      }
+    }
+
+    function popBubble(bubbleObj) {
+      if (bubbleObj.popped || respawning) return;
+      bubbleObj.popped = true;
+      poppedInRound += 1;
+
+      const arena = document.getElementById("bubbleArena");
+      const burst = document.createElement("div");
+      burst.className = "pop-burst";
+      burst.textContent = `${poppedInRound} 💥`;
+      burst.style.left = `${bubbleObj.x + bubbleObj.size / 2}px`;
+      burst.style.top = `${bubbleObj.y + bubbleObj.size / 2}px`;
+      arena.appendChild(burst);
+      setTimeout(() => burst.remove(), 560);
+
+      bubbleObj.el.remove();
+      bubbles = bubbles.filter(b => b.id !== bubbleObj.id);
+
+      document.getElementById("bubbleCountBadge").textContent = `Popped: ${poppedInRound} / ${BUBBLE_ROUND_SIZE}`;
+      document.getElementById("bubblePromptText").textContent = `Count: ${poppedInRound}!`;
+
+      playPopSound(poppedInRound);
+      speakText(String(poppedInRound), true);
+
+      if (poppedInRound >= BUBBLE_ROUND_SIZE) {
+        respawning = true;
+        document.getElementById("bubblePromptText").textContent = "10 popped! New bubbles floating in...";
+        setTimeout(() => {
+          if (activeSection === "bubbles") {
+            spawnTenBubbles();
+          }
+        }, 1250);
+      }
+    }
+
+    function stepBubbles(now) {
+      if (activeSection !== "bubbles") return;
+      if (lastFrameTime !== null) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        const arena = document.getElementById("bubbleArena");
+        const w = arena ? arena.clientWidth : 700;
+        const h = arena ? arena.clientHeight : 440;
+
+        bubbles.forEach(b => {
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+
+          const maxX = Math.max(0, w - b.size);
+          const maxY = Math.max(0, h - b.size);
+
+          if (b.x <= 0) {
+            b.x = 0;
+            b.vx = Math.abs(b.vx);
+          } else if (b.x >= maxX) {
+            b.x = maxX;
+            b.vx = -Math.abs(b.vx);
+          }
+
+          if (b.y <= 0) {
+            b.y = 0;
+            b.vy = Math.abs(b.vy);
+          } else if (b.y >= maxY) {
+            b.y = maxY;
+            b.vy = -Math.abs(b.vy);
+          }
+
+          b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+        });
+      }
+      lastFrameTime = now;
+      bubbleAnimId = requestAnimationFrame(stepBubbles);
+    }
+
+    function startBubbleLoop() {
+      stopBubbleLoop();
+      lastFrameTime = performance.now();
+      bubbleAnimId = requestAnimationFrame(stepBubbles);
+    }
+
+    function stopBubbleLoop() {
+      if (bubbleAnimId !== null) {
+        cancelAnimationFrame(bubbleAnimId);
+        bubbleAnimId = null;
+      }
+      lastFrameTime = null;
     }
 
     renderCategories();
