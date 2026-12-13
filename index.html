@@ -832,7 +832,7 @@
       document.getElementById("peekSection").classList.toggle("hidden", sec !== "peek");
 
       if (sec === "bubbles") {
-        document.getElementById("headerSubtitle").textContent = "Pop all 10 floating bubbles and count 1 to 10!";
+        updateBubbleSubtitle();
         if (bubbles.length === 0) spawnTenBubbles();
         startBubbleLoop();
       } else if (sec === "peek") {
@@ -1072,12 +1072,26 @@
     let lastFrameTime = null;
     let respawning = false;
 
+    function updateBubbleSubtitle() {
+      document.getElementById("headerSubtitle").textContent = showBubbleNumbers
+        ? "Tap any numbered bubble to hear its number!"
+        : "Pop all 10 floating bubbles and count 1 to 10!";
+    }
+
     function toggleBubbleNumbers() {
       showBubbleNumbers = !showBubbleNumbers;
       document.getElementById("bubbleNumToggleBtn").textContent = showBubbleNumbers ? "🔢 Numbers: On" : "🔢 Numbers: Off";
       bubbles.forEach(b => {
         b.el.textContent = showBubbleNumbers ? String(b.orderNum) : "";
       });
+      if (!respawning) {
+        document.getElementById("bubblePromptText").textContent = showBubbleNumbers
+          ? "Tap any numbered bubble to hear its number!"
+          : "Tap bouncing bubbles to count 1, 2, 3...";
+      }
+      if (activeSection === "bubbles") {
+        updateBubbleSubtitle();
+      }
     }
 
     function spawnTenBubbles() {
@@ -1088,7 +1102,9 @@
       poppedInRound = 0;
       respawning = false;
       document.getElementById("bubbleCountBadge").textContent = `Popped: 0 / ${BUBBLE_ROUND_SIZE}`;
-      document.getElementById("bubblePromptText").textContent = "Tap bouncing bubbles to count 1, 2, 3...";
+      document.getElementById("bubblePromptText").textContent = showBubbleNumbers
+        ? "Tap any numbered bubble to hear its number!"
+        : "Tap bouncing bubbles to count 1, 2, 3...";
 
       const width = arena.clientWidth || 700;
       const height = arena.clientHeight || 440;
@@ -1163,10 +1179,12 @@
       bubbleObj.popped = true;
       poppedInRound += 1;
 
+      const spokenValue = showBubbleNumbers ? bubbleObj.orderNum : poppedInRound;
+
       const arena = document.getElementById("bubbleArena");
       const burst = document.createElement("div");
       burst.className = "pop-burst";
-      burst.textContent = `${poppedInRound} 💥`;
+      burst.textContent = `${spokenValue} 💥`;
       burst.style.left = `${bubbleObj.x + bubbleObj.radius}px`;
       burst.style.top = `${bubbleObj.y + bubbleObj.radius}px`;
       arena.appendChild(burst);
@@ -1176,10 +1194,12 @@
       bubbles = bubbles.filter(b => b.id !== bubbleObj.id);
 
       document.getElementById("bubbleCountBadge").textContent = `Popped: ${poppedInRound} / ${BUBBLE_ROUND_SIZE}`;
-      document.getElementById("bubblePromptText").textContent = `Count: ${poppedInRound}!`;
+      document.getElementById("bubblePromptText").textContent = showBubbleNumbers
+        ? `Number: ${spokenValue}!`
+        : `Count: ${spokenValue}!`;
 
-      playPopSound(poppedInRound);
-      speakText(String(poppedInRound), true);
+      playPopSound(spokenValue);
+      speakText(String(spokenValue), true);
 
       if (poppedInRound >= BUBBLE_ROUND_SIZE) {
         respawning = true;
