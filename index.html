@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toddler Tap & Talk — First Words, Colors & Bubble Pop</title>
+  <title>Toddler Tap & Talk — First Words, Bubble Pop & Peek-a-Boo</title>
   <style>
     :root {
       --bg: #fffaf3;
@@ -14,6 +14,8 @@
       --primary-dark: #ea580c;
       --bubble-btn: #0284c7;
       --bubble-btn-dark: #0369a1;
+      --peek-btn: #9333ea;
+      --peek-btn-dark: #7e22ce;
       --success: #16a34a;
       --shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.1);
     }
@@ -57,6 +59,7 @@
       border-radius: 999px;
       border: 2px solid #e2e8f0;
       gap: 4px;
+      flex-wrap: wrap;
     }
     .sec-btn {
       border: none;
@@ -64,7 +67,7 @@
       color: #475569;
       font-weight: 800;
       font-size: 0.9rem;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -75,6 +78,10 @@
     }
     .sec-btn.bubble-active.active {
       background: var(--bubble-btn);
+      color: #ffffff;
+    }
+    .sec-btn.peek-active.active {
+      background: var(--peek-btn);
       color: #ffffff;
     }
 
@@ -117,6 +124,8 @@
     .btn-success { background: var(--success); color: #ffffff; }
     .btn-sky { background: var(--bubble-btn); color: #ffffff; }
     .btn-sky:hover { background: var(--bubble-btn-dark); }
+    .btn-purple { background: var(--peek-btn); color: #ffffff; }
+    .btn-purple:hover { background: var(--peek-btn-dark); }
 
     main {
       max-width: 1040px;
@@ -323,6 +332,120 @@
       100% { opacity: 0; transform: translate(-50%, -95%) scale(1.45); }
     }
 
+    /* Peek-a-Boo / Surprise Box Section */
+    .peek-stage {
+      background: radial-gradient(circle at 50% 20%, #faf5ff 0%, #f3e8ff 60%, #e9d5ff 100%);
+      border: 3px solid #d8b4fe;
+      border-radius: 32px;
+      padding: 28px 20px 34px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .peek-status {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #581c87;
+      margin-bottom: 20px;
+    }
+
+    .surprise-box-btn {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      margin: 0 auto 24px;
+      border-radius: 36px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 18px 34px -8px rgba(88, 28, 135, 0.25);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+      overflow: hidden;
+    }
+    .surprise-box-btn:hover { transform: scale(1.03); }
+    .surprise-box-btn:active { transform: scale(0.95); }
+
+    .surprise-box-btn.closed {
+      background: linear-gradient(145deg, #a855f7, #7e22ce);
+      color: #ffffff;
+    }
+    .surprise-box-btn.closed::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, transparent 43%, rgba(250, 204, 21, 0.92) 43%, rgba(250, 204, 21, 0.92) 57%, transparent 57%),
+        linear-gradient(to bottom, transparent 43%, rgba(250, 204, 21, 0.92) 43%, rgba(250, 204, 21, 0.92) 57%, transparent 57%);
+      pointer-events: none;
+    }
+
+    .box-bow {
+      position: relative;
+      z-index: 2;
+      font-size: 74px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.2));
+      animation: gentleWobble 2.2s ease-in-out infinite;
+    }
+
+    .box-tap-hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #581c87;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    @keyframes gentleWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-6deg) scale(1.04); }
+      75% { transform: rotate(6deg) scale(1.04); }
+    }
+
+    .reveal-emoji {
+      font-size: 132px;
+      line-height: 1;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.25) rotate(-12deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .peek-word-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 4px;
+    }
+    .peek-word-phrase {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #6b21a8;
+      margin-bottom: 22px;
+    }
+
+    .peek-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .peek-actions .btn {
+      padding: 13px 22px;
+      font-size: 1.05rem;
+    }
+
     .hidden { display: none !important; }
 
     .zoom-backdrop {
@@ -392,6 +515,8 @@
       .word-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
       .card-bubble, .color-swatch { width: 96px; height: 96px; font-size: 58px; }
       .bubble-arena { height: 58vh; min-height: 360px; }
+      .surprise-box-btn { width: 220px; height: 220px; }
+      .reveal-emoji { font-size: 112px; }
     }
   </style>
 </head>
@@ -407,15 +532,18 @@
     </div>
 
     <div class="section-switch" role="group" aria-label="Choose Section">
-      <button class="sec-btn active" id="secWordsBtn" onclick="switchSection('words')">🧸 First Words & Colors</button>
+      <button class="sec-btn active" id="secWordsBtn" onclick="switchSection('words')">🧸 First Words</button>
       <button class="sec-btn bubble-active" id="secBubblesBtn" onclick="switchSection('bubbles')">🫧 Bubble Pop</button>
+      <button class="sec-btn peek-active" id="secPeekBtn" onclick="switchSection('peek')">🎁 Peek-a-Boo</button>
     </div>
 
-    <div class="controls" id="wordsControls">
+    <div class="controls" id="sharedVoiceControls">
       <select id="voiceSelect" class="voice-select" title="Choose voice" onchange="onVoiceChange()"></select>
-      <button class="btn btn-secondary" id="labelsToggleBtn" onclick="toggleLabels()">👁️ Labels: On</button>
-      <button class="btn btn-secondary" id="zoomModeBtn" onclick="toggleZoomMode()">🔍 Zoom: Off</button>
-      <button class="btn btn-primary" id="gameToggleBtn" onclick="toggleFindGame()">🎯 Find & Tap</button>
+      <span id="wordsControls" style="display:inline-flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="labelsToggleBtn" onclick="toggleLabels()">👁️ Labels: On</button>
+        <button class="btn btn-secondary" id="zoomModeBtn" onclick="toggleZoomMode()">🔍 Zoom: Off</button>
+        <button class="btn btn-primary" id="gameToggleBtn" onclick="toggleFindGame()">🎯 Find & Tap</button>
+      </span>
     </div>
   </header>
 
@@ -448,6 +576,28 @@
       </div>
 
       <div class="bubble-arena" id="bubbleArena"></div>
+    </section>
+
+    <!-- SECTION 3: PEEK-A-BOO / SURPRISE BOX -->
+    <section id="peekSection" class="hidden">
+      <div class="peek-stage">
+        <div class="peek-status" id="peekStatusText">Tap the gift box! Who is hiding inside?</div>
+
+        <button class="surprise-box-btn closed" id="surpriseBoxBtn" onclick="handleSurpriseTap()" aria-label="Surprise Box">
+          <div class="box-bow">🎀</div>
+          <div class="box-tap-hint">Tap to Open!</div>
+        </button>
+
+        <div id="peekRevealInfo" class="hidden">
+          <h2 class="peek-word-title" id="peekWordTitle">Dog</h2>
+          <div class="peek-word-phrase" id="peekWordPhrase">Dog! Woof woof!</div>
+        </div>
+
+        <div class="peek-actions">
+          <button class="btn btn-secondary" id="peekRepeatBtn" onclick="repeatPeekWord()" disabled>🔊 Hear Again</button>
+          <button class="btn btn-purple" onclick="resetSurpriseBox()">🎁 Next Surprise</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -543,6 +693,14 @@
       "rgba(45, 212, 191, 0.74)"
     ];
 
+    const BOX_THEMES = [
+      "linear-gradient(145deg, #a855f7, #7e22ce)",
+      "linear-gradient(145deg, #f97316, #ea580c)",
+      "linear-gradient(145deg, #0ea5e9, #0284c7)",
+      "linear-gradient(145deg, #ec4899, #db2777)",
+      "linear-gradient(145deg, #10b981, #059669)"
+    ];
+
     let activeSection = "words";
     let activeCategory = "All";
     let showLabels = true;
@@ -615,24 +773,49 @@
       window.speechSynthesis.onvoiceschanged = populateVoices;
     }
 
-    /* Gentle Pop Sound via Web Audio API */
+    /* Web Audio Sound Effects */
     let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
     function playPopSound(countStep) {
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         const baseFreq = 320 + Math.min(countStep, 10) * 35;
         osc.type = "sine";
-        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.1, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.frequency.setValueAtTime(baseFreq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.1, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.09);
+        osc.stop(ctx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    function playSurpriseChime() {
+      try {
+        const ctx = getAudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = ctx.currentTime + idx * 0.07;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.14, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.19);
+        });
       } catch (e) {}
     }
 
@@ -641,17 +824,21 @@
       activeSection = sec;
       document.getElementById("secWordsBtn").classList.toggle("active", sec === "words");
       document.getElementById("secBubblesBtn").classList.toggle("active", sec === "bubbles");
+      document.getElementById("secPeekBtn").classList.toggle("active", sec === "peek");
 
       document.getElementById("wordsSection").classList.toggle("hidden", sec !== "words");
-      document.getElementById("wordsControls").classList.toggle("hidden", sec !== "words");
+      document.getElementById("wordsControls").style.display = sec === "words" ? "inline-flex" : "none";
       document.getElementById("bubblesSection").classList.toggle("hidden", sec !== "bubbles");
+      document.getElementById("peekSection").classList.toggle("hidden", sec !== "peek");
 
       if (sec === "bubbles") {
         document.getElementById("headerSubtitle").textContent = "Pop all 10 floating bubbles and count 1 to 10!";
-        if (bubbles.length === 0) {
-          spawnTenBubbles();
-        }
+        if (bubbles.length === 0) spawnTenBubbles();
         startBubbleLoop();
+      } else if (sec === "peek") {
+        document.getElementById("headerSubtitle").textContent = "Tap the gift box for a Peek-a-Boo surprise!";
+        stopBubbleLoop();
+        if (!peekCurrentItem && !peekIsOpen) resetSurpriseBox(false);
       } else {
         document.getElementById("headerSubtitle").textContent = "Tap any picture or color to hear it out loud!";
         stopBubbleLoop();
@@ -801,6 +988,79 @@
 
     function repeatGamePrompt() {
       if (gameTarget) speakText(`Where is ${gameTarget.word}?`);
+    }
+
+    /* Peek-a-Boo / Surprise Box Logic */
+    const SURPRISE_POOL = TODDLER_WORDS.filter(item => Boolean(item.emoji));
+    let peekIsOpen = false;
+    let peekCurrentItem = null;
+    let lastPeekId = null;
+    let boxThemeIdx = 0;
+
+    function pickNextSurprise() {
+      let candidate = SURPRISE_POOL[Math.floor(Math.random() * SURPRISE_POOL.length)];
+      if (SURPRISE_POOL.length > 1 && candidate.id === lastPeekId) {
+        candidate = SURPRISE_POOL[(SURPRISE_POOL.indexOf(candidate) + 1) % SURPRISE_POOL.length];
+      }
+      lastPeekId = candidate.id;
+      return candidate;
+    }
+
+    function handleSurpriseTap() {
+      const box = document.getElementById("surpriseBoxBtn");
+      if (!peekIsOpen) {
+        peekIsOpen = true;
+        peekCurrentItem = pickNextSurprise();
+
+        box.classList.remove("closed");
+        box.style.background = peekCurrentItem.bg;
+        box.innerHTML = `<div class="reveal-emoji">${peekCurrentItem.emoji}</div>`;
+
+        document.getElementById("peekStatusText").textContent = "Peek-a-boo!! 🎉";
+        document.getElementById("peekWordTitle").textContent = peekCurrentItem.word;
+        document.getElementById("peekWordPhrase").textContent = peekCurrentItem.phrase;
+        document.getElementById("peekRevealInfo").classList.remove("hidden");
+        document.getElementById("peekRepeatBtn").disabled = false;
+
+        playSurpriseChime();
+        speakText(`Peek-a-boo! ${peekCurrentItem.phrase}`);
+      } else if (peekCurrentItem) {
+        const emojiEl = box.querySelector(".reveal-emoji");
+        if (emojiEl) {
+          emojiEl.style.animation = "none";
+          void emojiEl.offsetWidth;
+          emojiEl.style.animation = "popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)";
+        }
+        speakText(peekCurrentItem.phrase);
+      }
+    }
+
+    function repeatPeekWord() {
+      if (peekIsOpen && peekCurrentItem) {
+        speakText(peekCurrentItem.phrase);
+      }
+    }
+
+    function resetSurpriseBox(announce = true) {
+      peekIsOpen = false;
+      peekCurrentItem = null;
+      boxThemeIdx = (boxThemeIdx + 1) % BOX_THEMES.length;
+
+      const box = document.getElementById("surpriseBoxBtn");
+      box.classList.add("closed");
+      box.style.background = BOX_THEMES[boxThemeIdx];
+      box.innerHTML = `
+        <div class="box-bow">🎀</div>
+        <div class="box-tap-hint">Tap to Open!</div>
+      `;
+
+      document.getElementById("peekStatusText").textContent = "Tap the gift box! Who is hiding inside?";
+      document.getElementById("peekRevealInfo").classList.add("hidden");
+      document.getElementById("peekRepeatBtn").disabled = true;
+
+      if (announce) {
+        speakText("Tap the box!");
+      }
     }
 
     /* Floating Bubble Pop Logic with Wall & Bubble-to-Bubble Bounce Physics */
@@ -956,14 +1216,12 @@
             const nx = dx / dist;
             const ny = dy / dist;
 
-            // Separate overlapping bubbles evenly
             const overlap = (minDist - dist) * 0.5;
             a.x = Math.max(0, Math.min(w - a.size, a.x - nx * overlap));
             a.y = Math.max(0, Math.min(h - a.size, a.y - ny * overlap));
             b.x = Math.max(0, Math.min(w - b.size, b.x + nx * overlap));
             b.y = Math.max(0, Math.min(h - b.size, b.y + ny * overlap));
 
-            // Elastic normal velocity impulse (equal mass approximation)
             const rvx = b.vx - a.vx;
             const rvy = b.vy - a.vy;
             const velAlongNormal = rvx * nx + rvy * ny;
